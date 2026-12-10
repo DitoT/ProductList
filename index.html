@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Product list with cart</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <main>
+      <h1>Desserts</h1>
+      <ul class="products" id="products"></ul>
+    </main>
+
+    <aside class="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your Cart (<span id="cart-count">0</span>)</h2>
+      <div id="cart-empty" class="empty">
+        <img src="./assets/images/illustration-empty-cart.svg" alt="" width="128" height="128">
+        <p>Your added items will appear here</p>
+      </div>
+      <div id="cart-full" hidden>
+        <ul class="cart-list" id="cart-list"></ul>
+        <p class="total"><span>Order Total</span> <strong id="cart-total"></strong></p>
+        <p class="neutral"><img src="./assets/images/icon-carbon-neutral.svg" alt="" width="20" height="20"> This is a <strong>carbon-neutral</strong> delivery</p>
+        <button type="button" class="primary" id="confirm">Confirm Order</button>
+      </div>
+      <p class="sr-only" id="status" role="status"></p>
+    </aside>
+  </div>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <img src="./assets/images/icon-order-confirmed.svg" alt="" width="48" height="48">
+    <h2 id="modal-title">Order Confirmed</h2>
+    <p class="hint">We hope you enjoy your food!</p>
+    <div class="summary">
+      <ul id="modal-list"></ul>
+      <p class="total"><span>Order Total</span> <strong id="modal-total"></strong></p>
+    </div>
+    <button type="button" class="primary" id="new-order">Start New Order</button>
+  </dialog>
+
+  <template id="product">
+    <li class="product">
+      <div class="media">
+        <picture>
+          <source media="(min-width:1024px)" class="s-desktop">
+          <source media="(min-width:768px)" class="s-tablet">
+          <img alt="">
+        </picture>
+        <button type="button" class="add"><img src="./assets/images/icon-add-to-cart.svg" alt="" width="20" height="20"> Add to Cart</button>
+        <div class="qty" hidden>
+          <button type="button" class="dec"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+          <span class="qty-num"></span>
+          <button type="button" class="inc"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8M5 1v8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+        </div>
+      </div>
+      <p class="category"></p>
+      <h3 class="name"></h3>
+      <p class="price"></p>
+    </li>
+  </template>
+</body>
+</html>
